@@ -1,0 +1,8 @@
+OverTheWire Bandit Level 4-5 Link: https://overthewire.org/wargames/bandit/bandit5.html
+
+Command needed to connect to server: ssh bandit4@bandit.labs.overthewire.org -p 2220
+When we first connect to the server and execute the "ls" command, we can see the "inhere" directory. 
+** Command used: ls inhere **
+Then, with the "ls inhere" command, we can see a series of 10 different files. However, only one of the files is human-readable. 
+
+For this level, I went through each file using the command: cat "inhere/-file00". Then, I continued observing each file until I found the file that has human-readable language as the rest of the files will contain hard-to-decipher symbols. After going through each file, the "-file07" contained the human-readable file. This file contains the password for the next level. 
