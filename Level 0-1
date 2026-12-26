@@ -1,0 +1,6 @@
+Link to the OverTheWire's Bandit Level 0-1: https://overthewire.org/wargames/bandit/bandit1.html
+
+After connecting to the server on Bandit0, we need to open the readme file in order to get the password for the next level. To see the files in the directory, we can use the "ls" command. 
+** Command used: ls **
+Afterwards, the "cat" command can help us read the readme file where the password can be found. 
+** Command used: cat readme **
