@@ -1,0 +1,7 @@
+Link to the OverTheWire Bandit Level 1-2: https://overthewire.org/wargames/bandit/bandit2.html
+
+Command that is needed to connect to this level: ssh bandit1@bandit.labs.overthewire.org -p 2220
+
+This file contains a dash, "-". As a result, our command will need to be different as the "cat -" will produce an error. 
+As a result, we will need to use cat "./-" to open the file and get the password. 
+** Command used: cat "./-" ** # This specifies the directory and the name of the file. "." is used to indicate the current directory. General structure: "[directory]/[filename]"
