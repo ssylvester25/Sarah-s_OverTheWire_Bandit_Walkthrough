@@ -1,0 +1,12 @@
+Link to the OverTheWire Level 0 page: https://overthewire.org/wargames/bandit/bandit0.html
+
+The goal for this level is solely to setup our machines to prepare ourselves for the next level! We know that the host is bandit.labs.overthewire.org on port 2220, and the password is bandit 0.
+
+We need to use the ssh command to connect to the server. Then, to specify which part of the server we are attempting to connect to, we need to specify the level name@hostname:
+ssh bandit0@bandit.labs.overthewire.org 
+However, we need to specify the port number as well, so the flag for the port number is -p followed by the port number. 
+All in all, this will be our command: ssh bandit0@bandit.labs.overthewire.org -p 2220
+
+After executing this command, there will be a prompt asking for the password, which we already have: bandit0. (this was given on the website)
+
+This is should be how we can set ourselves up for the levels! 
