@@ -1,0 +1,7 @@
+OverTheWire Bandit Level 2-3 link: https://overthewire.org/wargames/bandit/bandit3.html
+
+Command: ssh bandit2@bandit.labs.overthewire.org -p 2220
+Issue at hand: The file that we need to access has spaces in it. However, the command will look very similar to the previous level. Again, instead
+of using "cat --spaces in this file--," which will produce an error, we can use this command: cat "./--spaces in this file--"
+** Command used: cat "./--spaces in this file--" ** # Similar to the previous level, we specify the directory and the name of the file. Structure: [directory]/[filename]
+This command will allow us to open the file with the password. 
