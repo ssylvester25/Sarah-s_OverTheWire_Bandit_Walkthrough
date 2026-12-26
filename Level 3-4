@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 3-4: https://overthewire.org/wargames/bandit/bandit4.html
+
+Command needed to connect to the server: ssh bandit3@bandit.labs.overthewire.org -p 2220
+The issue at hand: the password is found in a hidden file. The question is "How can we access a file that we cannot visibily see after executing the "ls" command?"
+
+As soon as we enter the server, we can execute the "ls" command to see the "inhere" directory. However, if we executed the "ls inhere" command, it will produce nothing. 
+Not only can we see the files with the "ls" command, but we can find all of the information within the directory, such as permissions and other files that may be in the background. To do so, we can use the "ls -la" command, and the -la flag produces all of the more specific data / information within the directory. 
+** Command used: ls -la inhere **
+
+After executing "ls -la inhere", we can see a hidden file named, "...Hiding-From-You"
+Then, knowing the name of the file, we can use a similar cat command that we have used in the previous levels.
+** Command used: cat "inhere/...Hiding-From-You" **
