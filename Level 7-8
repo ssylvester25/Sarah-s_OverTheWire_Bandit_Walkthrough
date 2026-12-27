@@ -1,0 +1,10 @@
+OverTheWire Bandit Level 7 Link: https://overthewire.org/wargames/bandit/bandit8.html
+
+Command needed to access the server: ssh bandit7@bandit.labs.overthewire.org -p 2220
+Issue at hand: The password is stored in the data.txt file. However, it is next to the word millionth. 
+
+For this level, we need to use the "grep" command to find certain characters or strings within a file. We know that the word that we're searching for is "millionth". If we were to go through this file manually, there are way too many lines for us to search for the word without dedicating quite a bit of time. 
+** Command used: grep "millionth" data.txt **
+The command works like this: grep [string or character that we want to find] [file name]
+
+After executing this command, we can find the password. 
