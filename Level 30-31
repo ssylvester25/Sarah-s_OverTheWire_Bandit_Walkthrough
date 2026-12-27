@@ -1,0 +1,11 @@
+OverTheWire Bandit Level 30-31 Link: https://overthewire.org/wargames/bandit/bandit31.html
+
+Issue at hand: There is a git repository at ssh://bandit30-git@bandit.labs.overthewire.org/home/bandit30-git/repo via the port 2220. The password for the user bandit30-git is the same as for the user bandit30.
+We will be using a similar command as the previous levels to clone the git repository. 
+
+** Command used: git clone ssh://bandit30-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo ** # Cloning the bandit30 git repo via port 2220
+** Command used: mv repo repo_old30 ** # Changing the name of the repo for organizational purposes. 
+** Command used: git tag ** # This command finds the specific points in the repository's history that were deemed important or noteworthy
+** Command used: git show secret ** # This command shows the details / data for the commit that was tagged with the name "secret"
+
+After this command is executed, we can quickly find and save the password for the next level
