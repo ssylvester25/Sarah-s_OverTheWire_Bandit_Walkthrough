@@ -1,0 +1,25 @@
+OverTheWire Bandit Level 13-14 Link: https://overthewire.org/wargames/bandit/bandit14.html
+
+Command needed to access the server: ssh bandit13@bandit.labs.overthewire.org -p 2220
+Issue at hand: password for the next level is stored in /etc/bandit_pass/bandit14 and can only be read by user bandit14.
+Considering this issue, we need to save the private key, which is stored in the server. (After connecting to the server, we can see that there are two files: HINT and sshkey.private)
+We can open the sshkey.private file with the "cat" command, and we can find the OPENSSH Key that we will be using to connect to bandit14. 
+
+We can then "exit" from the server, and then we can use the "scp" command to copy a file from a server in addition to the port number (flag used: -P). The port number is the same as the one that we use to connect to the server.
+** Command used: scp -P 2220 bandit13@bandit.labs.overthewire.org:/home/bandit13/sshkey.private . **
+Explanation: After specifying the port number, we need to give the name of the server that we are trying to copy from. This looks particularly similar to the commands that we've been executing for each level.
+However, there are additional pieces of information, ":/home/bandit13/sshkey.private" 
+This notation is used to specify where the file that we're trying to copy is located. 
+Then, after specifying the location of the file, we need to tell the system where we want the copy. In this case, I wanted to put it in my current directory for easy access, so I used a "."
+
+Then, when we look through our current directory, we can find the file named "sshkey.private" 
+**WARNING: We need to limit the permissions to only allowing the owner to read and write to the file. Otherwise, using the private key for the next level will be denied.
+** Command used: chmod 600 sshkey.private **
+Then, we can connect to the Bandit 14 Server, which is going to look similar.
+** Command used: ssh bandit14@bandit.labs.overthewire.org -p 2220 -i sshkey.private **
+Explanation: The first portion, "ssh bandit14@bandit.labs.overthewire.org -p 2220", is nearly identical to the usual command that we execute to access the server. 
+The only addition that we have is the -i flag and it is followed by the sshkey file name. The -i flag is indicating that we are giving an "identity file," which holds the credentials that can prove your identity to a remote server. 
+
+After executing the command, we should be able to automatically access the server. Then, to get the password for us to save, we can use the "cat" command for the file that is stored in /etc/bandit_pass/bandit14.
+** Command used: cat /etc/bandit_pass/bandit14 **
+This should immediately allow us to access the password for the level.
