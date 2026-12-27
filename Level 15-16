@@ -1,0 +1,20 @@
+OverTheWire Bandit Level 15-16 Link: https://overthewire.org/wargames/bandit/bandit16.html
+
+Command needed to connect to the server: ssh bandit15@bandit.labs.overthewire.org -p 2220
+Issue at hand: password for the next level can be retrieved by submitting the password of the current level to port 30001 on localhost using SSL/TLS encryption.
+In other words, we need to send the password to port 30001. However, while sending the password, we need to use SSL/TLS encryption.
+Additional information:
+For a bit of context, SSL (Secure Sockets Layer) and TLS (Transport Layer Security) "protect data sent over the internet or a computer network."
+That way, attackers cannot view or tamper with the data that are exchanged between users across a network or the Internet. 
+
+For this level, we will be using both "openssl" and "s_client" into the same command. The "openssl" command is a cryptography "toolkit" that secures communication over the network. This command is often used the TLS/SSL protocols, and the "s_client" is a subcommand that helps with implementing the SSL/TLS client to the remote host using this type of encryption. It often helps with evaluating and testing secure connections. 
+All in all, we need to use the current password, and then send it through "openssl s_client" to encrypt the data to the specified port: 30001.
+
+Command written so far: echo "[CURRENT PASSWORD]"
+Explanation: we need to use the current password. 
+Command written so far: echo "[CURRENT PASSWORD]" | openssl s_client -quiet -connect
+Explanation: After piping the commands, we need to add the -quiet and -connect flags. The -quiet flag removes any s_client output. Then, the -connect flag indicates that we are specifying the host port and the destination port that we are trying to connect.
+** Command used: echo "[CURRENT PASSWORD]" | openssl s_client -quiet -connect localhost:30001 **
+** WARNING: You must not forget the -quiet flag as it will result in an error with establishing the connection. We need to connect to the port "quietly."
+
+After executing this command, you should quickly find the password. 
