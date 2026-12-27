@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 9-10 Link: https://overthewire.org/wargames/bandit/bandit10.html
+
+Command needed to access the server: ssh bandit9@bandit.labs.overthewire.org -p 2220
+Issue at hand: password for the next level is stored in the file data.txt in one of the few human-readable strings, preceded by several ‘=’ characters.
+
+For this level, we need to utilize both the "strings" and "grep" to easily find the password. 
+To start, the "strings" command returns human-readable text from files, especially from the files that contain both text and binary data. Thus, we should start there. 
+Command written so far: strings data.txt
+However, although this does help get rid of a lot of data to narrow our search, it doesn't give us the answer that we're hoping to see right away. As a result, we need to pipe the command to another command. 
+** Command used: strings data.txt | grep "==="  **
+For the number of "=" symbols, we know that it has to be more than one just based on the syntax of the level instructions (refer to "several"). This will help with narrowing our search much more. 
+After executing the command, we can notice that the return resembles a sentence "...the...password...is..." We can make the fair assumption that the line after "is" will be the password. 
