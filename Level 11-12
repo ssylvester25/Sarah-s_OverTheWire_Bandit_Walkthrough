@@ -1,0 +1,17 @@
+OverTheWire Bandit Level 11-12 Link: https://overthewire.org/wargames/bandit/bandit12.html
+
+Command needed to access the server: ssh bandit11@bandit.labs.overthewire.org -p 2220
+Issue at hand: password for the next level is stored in the file data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions
+For this issue, we are tackling the ROT13 Cipher. This cipher means that each letter has been replaced with the letter that is 13 positions away from it. 
+Example: A turns into N, B turns into O, and so on. 
+As a result, we can utilize the "cat" and "tr" commands. 
+
+To start, we know that the "cat" command allows us to open files for us to read and see. 
+Then, for the "tr" command, which may be a relatively new command, this helps with transforming the specified characters into other characters. 
+The structure of the "tr" command is as follows: tr [SET 1] [SET 2]
+Set 1 and 2 are used as ways to switch the characters. Set 1 can generally be seen as the original and its characters are switched based on the positioning of Set 2. 
+** Command used: cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m' **
+Explanation: We can go through A-Z (uppercase) and a-z (lowercase), so each character from the data.txt can be matched with Set 2. For set 2, we know that the letters are 13 positions away. 
+Thus, we need to ensure that the capital words are covered, N-ZA-M. Then, we need to do the same for the lower case characters. All in all, with each character within the data.txt file, each character is found in Set 1 and then switched with the character in the same position in Set 2. 
+
+After executing the command, we can clearly see the decoded return and the password is clear. 
