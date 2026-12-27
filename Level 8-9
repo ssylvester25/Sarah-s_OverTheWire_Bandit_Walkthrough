@@ -1,0 +1,18 @@
+OverTheWire Bandit Level 8-9 Link: https://overthewire.org/wargames/bandit/bandit9.html
+
+Command needed to access the server: ssh bandit8@bandit.labs.overthewire.org -p 2220
+Issue at hand: The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
+
+Explanation of the commands:
+With this issue in mind, we can use the "sort" and "uniq" commands to complete this level quickly!
+To start, the "sort" command essentially sorts all of the lines within a file into alphabetical order. This allows all of the repeated lines to show up directly next to each other. 
+Then, the "uniq" command finds all of the lines that appear at least once, removing any duplicates. However, with the -u flag, this allows us to only see the line(s) that had only appeared once. 
+Thus, with both of these commands, we can use the piping function to find the password. 
+
+Command written so far: sort data.txt 
+-- We need to organize the file alphabetically to help with the uniq function (as it only checks adjacent lines)
+** Command used: sort data.txt | uniq -u **
+-- With the alphabetized file, the uniq command can remove duplicate lines. However, we need to ensure that we include the -u flag. Otherwise, we would end up with all of the lines that appear at least once. 
+Thus, we need the flag to indicate that we only want the line that appeared once. 
+
+After executing this command, we can find the password. 
