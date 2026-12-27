@@ -1,0 +1,16 @@
+OverTheWire Bandit Level 20-21 Link: https://overthewire.org/wargames/bandit/bandit21.html
+
+Command needed to access the server: ssh bandit20@bandit.labs.overthewire.org -p 2220 
+Issue at hand: There is a setuid binary in the homedirectory that does the following: it makes a connection to localhost on the port you specify as a commandline argument. It then reads a line of text from the connection and compares it to the password in the previous level (bandit20). If the password is correct, it will transmit the password for the next level (bandit21).
+For this level, we will need to use the "nc" / "netcat" command to read and write data between the port connections. 
+
+First, we need to allow the system to see the current password, so then the connection could make the comparison between the connection result and the current password. 
+Command written SO FAR: echo "[CURRENT PASSWORD]"
+Now, we will need to begin using the "netcat" command to begin establishing the connection and sending information. 
+Command written SO FAR: echo "[CURRENT PASSWORD]" | netcat -lp 5555 &
+* Explanation: We are setting-up a listener from the local port to the destination port with the -lp flag followed by the destination port number. However, it would be good to have the listener running in the background, so we can add "&" at the end. 
+That way, we can check to see if there is a TCP connection, even while running in the background. The port number is not a specific number, but I tried out different port numbers to see which ones worked. From what I've seen so far, "1234," "7070" and "5555" worked. From what I've seen, however, if the first number of the port number is 0, it will produce an error with establishing connection. 
+
+Nonetheless, we have a port number that we are able to connect. Thus, we can use the "suconnect" setuid file. Similar to the previous level, we can use this binary file to connect to the localhost from the port that we specified. 
+** Command used: ./suconnect 5555 **
+Now that we've specified the post number that we will connect to the localhost, the setuid file reads the text from the connection and sees if it is the same as the password. In this case, it succeeded, so we have access to the next password. 
