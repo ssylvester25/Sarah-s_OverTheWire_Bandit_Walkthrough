@@ -1,0 +1,16 @@
+OverTheWire Bandit Level 19-20 Link: https://overthewire.org/wargames/bandit/bandit20.html
+
+Command needed to access the server: ssh bandit19@bandit.labs.overthewire.org -p 2220            
+Issue at hand: To gain access to the next level, you should use the setuid binary in the homedirectory. Execute it without arguments to find out how to use it. The password for this level can be found in the usual place (/etc/bandit_pass), after you have used the setuid binary.
+The file in the homedirectory, bandit20-do, is a setuid file that can be executed. Thus, to begin understanding this file, we can use the command "./bandit20-do" to see how it's supposed to be used. 
+
+** Command used: ./bandit20-do **
+This command returns a bit of guidance on how to utilize this file. "Run a command as another user.
+  Example: ./bandit20-do whoami"
+
+Knowing that we can use this file to access files as another user, we can use similar commands that we've used on previous levels, especially the "cat" command. 
+** Command used: ./bandit20-do cat /etc/bandit_pass/bandit20 **
+* Explanation: As stated in the instructions, the password can be found in the /etc/bandit_pass/ directory. We can use the "ls" command to see what the file names are within the directory, so then we know the exact file name that we want to view. Generally, the file names are consistent between the levels, so we can use "bandit20" as a reasonable assumption for the file's name. 
+Nonetheless, the "ls" command is particularly important in the case that the file name isn't exactly known. 
+
+After executing the command, we can quickly see the password for the next level. 
