@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 32-33: https://overthewire.org/wargames/bandit/bandit33.html
+
+Issue at hand: After all this git stuff, it’s time for another escape. Good luck!
+This server opens the UPPERCASE SHELL. 
+
+For this level, we can try using different commands that we've used before, such as "ls" or "echo", but the return is that it was not found. Thus, using a direct command will not work here. 
+
+Considering this, we need to think about positional parameters that are used within the shell. As we can see from the results, there is a 1: ECHO, meaning that $1 contains the next parameter. In this case, it has ECHO. However, $0 is the first part of the command, which in this case, it is "sh". 
+
+** Command used: $0 ** # It is running the sh command, leading us to the shell that starts with the $. 
+** Command used: whoami ** # This returns bandit33, making it very similar to the setuid files that we've used before to get the password file for the user. 
+** Command used: cat /etc/bandit_pass/bandit33 ** # This opens and allows us to read the password file for user Bandit 33. 
