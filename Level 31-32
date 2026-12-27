@@ -1,0 +1,26 @@
+OverTheWire Bandit Level 31-32 Link: https://overthewire.org/wargames/bandit/bandit32.html
+
+Issue at hand: There is a git repository at ssh://bandit31-git@bandit.labs.overthewire.org/home/bandit31-git/repo via the port 2220. The password for the user bandit31-git is the same as for the user bandit31.
+Similar to the previous levels, we will be using a similar command to clone the git repo. 
+
+** Command used: git clone ssh://bandit31-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo ** # Cloning the Bandit31 git repo
+** Command used: mv repo repo_old31 ** # Renaming the repo for organizational purposes
+** Command used: cat README.md ** # Opening the README.md file that contains more information about what we should do to find the next password. 
+------------ Inside the README.md file:
+This time your task is to push a file to the remote repository.
+
+Details:
+    File name: key.txt
+    Content: 'May I come in?'
+    Branch: master
+------------ 
+After reading this file, we know that we need to push a file to this repo with the defined details. Thus, we first need to make a file named "key.txt"
+** Command used: nano key.txt **
+------------ Inside the key.txt file:
+May I come in?
+------------ 
+Afterwards, we need to add the file, so that we can commit the file and push it. 
+** Command used: git add key.txt ** # This moves the file from the working directory to the Git staging area, so we can include it in our commit
+** Command used: git commit -m "hello" ** # This commits the file, recording the exact state of the file. With the -m flag, we can add a message to the commit. 
+** Command used: git push ** # This command pushes the file into the remote repo. This will need the password for the Bandit 31 server. 
+After executing this command, we can see some feedback from the remote repo. It's important to look through the lines of the feedback to avoid accidentally coming to the conclusion that it went wrong. In fact, there are lines in the feedback that says, "Well done! Here is the password for the next level:" and the password for us to read and save for Bandit Level 32. 
