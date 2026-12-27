@@ -1,0 +1,24 @@
+OverTheWire Bandit Level 21-22 Link:
+
+Command needed to access the server: ssh bandit21@bandit.labs.overthewire.org -p 2220
+Issue at hand: A program is running automatically at regular intervals from cron, the time-based job scheduler. Look in /etc/cron.d/ for the configuration and see what command is being executed.
+For this level, the "cat" and "ls" commands are very useful. 
+
+First, we need to find the exact filename that we want to access. We can use the "ls" command to see the filenames in the /etc/cron.d/ directory.
+** Command used: ls /etc/cron.d/ **
+Then, we can find the exact filename that we want to view: cronjob_bandit22
+
+Afterwards, we can use the "cat" command to view the information in the file.
+
+** Command used: cat /etc/cron.d/cronjob_bandit22 **
+From the result, we can see which file contains the details of the cronjob: @reboot bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
+* * * * * bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
+* Explanation: We can assume that the shell file ./cronjob_bandit22.sh contains more details on this time-based job scheduler. Thus, we can use the "cat" command again. 
+
+** Command used: cat /usr/bin/cronjob_bandit22.sh **
+After seeing the results of this command, we can see that the file is changing a file's permissions to 644 (meaning: the owner can only read and write to the file while everyone else can read the file)
+Also, the password for the bandit22 user is being stored in the same file that had the permissions modified so that we are able to view it.
+
+** Command used: cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv **
+
+After executing this command, we can access the next level's password.
