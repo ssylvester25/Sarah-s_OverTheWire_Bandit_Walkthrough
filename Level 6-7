@@ -1,0 +1,21 @@
+OverTheWire Bandit Level 6-7 Link: https://overthewire.org/wargames/bandit/bandit7.html
+
+Command needed to connect to this server: ssh bandit6@bandit.labs.overthewire.org -p 2220
+Issue at hand: we need to file the file that contains the following characteristics: owned by user bandit7, owned by group bandit6, and it is 33 bytes in size. 
+
+Similar to the previous level, we are going to use the "find" command to find the file that we need. However, the exact command will differ from the previous level. 
+First, we need to specify the location in which we are going to be searching for the file. Unlike the previous file where we simply needed to check the current directory to find the file (in this case, we only used "." or "inhere" to specify the location), we now need to use the forward slash (/) to indicate that we will be checking the entire file system. 
+Command so far: file /
+Then, we need to specify the type of return that we want. It can either be a directory or file that we want. In this case we need a file. Thus, with the -type flag, we can specify that. 
+Command so far: we have this: file / -type f
+Now, it will look very similar to the previous level. It is simply with more flags to specify our needs. We need to specify the user owner. We can do so with another flag. 
+3: file / -type f -user bandit7
+With the -user flag, we can specify that this is the user owner of the file. Then, we need to specify the group owner with another flag. 
+4: file / -type f -user bandit7 -group bandit6
+Then, using the same -size flag that we used in the previous level, we can specify the file size.
+5: file / -type f -user bandit7 -group bandit6 -size 33c
+WARNING: Using just this command will produce many error messages, which could potentially confuse us and make our work messy. Thus, we need to add another part for this command to omit the error messages. 
+** Command used: file / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null **
+Then, we can confidently execute this entire command. It will return the location of the file: /var/lib/dpkg/info/bandit7.password
+Now we can use the cat command to find the password.
+** Command used: cat /var/lib/dpkg/info/bandit7.password **
