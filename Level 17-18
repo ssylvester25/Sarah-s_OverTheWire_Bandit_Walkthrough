@@ -1,0 +1,10 @@
+OverTheWire Bandit Level 17-18 Link: https://overthewire.org/wargames/bandit/bandit18.html
+
+Command used to access the server: ssh bandit17@bandit.labs.overthewire.org -p 2220
+Issue at hand: There are 2 files in the homedirectory: passwords.old and passwords.new. The password for the next level is in passwords.new and is the only line that has been changed between passwords.old and passwords.new
+As we are comparing files, we will be using the "diff" command to find the difference. 
+
+** Command used: diff passwords.old passwords.new **
+Explanation: we need the names of the two files that we will be comparing. (diff [first file] [second file])
+After executing this file, the return includes two passwords, one coming from the left / first file (we can assume that this is from passwords.old) and one coming from the right / second file (we can also assume that this is from passwords.new).
+As we are mainly looking for the one line in passwords.new that has been changed, we can record the password that is pointing to the right. 
