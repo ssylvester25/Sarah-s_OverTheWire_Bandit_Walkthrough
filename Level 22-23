@@ -1,0 +1,45 @@
+OverTheWire Bandit Level 22-23 Link: https://overthewire.org/wargames/bandit/bandit23.html
+
+Command used to access the server: ssh bandit22@bandit.labs.overthewire.org -p 2220 
+Issue at hand: A program is running automatically at regular intervals from cron, the time-based job scheduler. Look in /etc/cron.d/ for the configuration and see what command is being executed.
+Similar to the previous, we will be using the "cat" command to read the cron.d command. 
+
+** Command executed: cat /usr/bin/cronjob_bandit23.sh **
+After executing this command, we can read the shell file that contains the time-based job scheduler and the commands that are being executed. 
+From the results, we have the myname variable that contains data from the "whoami" command (The value will be bandit22 as it is the current user we are on, but we want bandit23).
+Afterwards, we see the mytarget variable. This variable is contains the result of the command: $(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+We know that the value of myname is going to need to be bandit23 as it is the user that we are wanting to get the password of (Note: keep in mind that the $ notation is telling the system to retrieve the data from the variable or command)
+
+** Command used: echo I am user bandit23 | md5sum | cut -d ' ' -f 1 **
+After executing this command, we can find the md5 hash result of this echo response. Then, the cut -d command cuts out certain portions of the response, with the -d flag that specifies the delimiter and separates the fields and the -f flag that specifies the field that we want to get. Because the cronjob_bandit23.sh is executable, we can pipe the command into the file. 
+As seen in the cron.d file, the output of the command can be used to find the password in the /tmp/ directory. Then, after this command, we should be able find the exact file location that contains the password for the next level: Copying passwordfile /etc/bandit_pass/bandit22 to /tmp/8169b67bd894ddbb4412f91573b38db3
+
+** Command used: cat /tmp/8ca319486bfbbc3663ea0fbe81326349 **
+We can then find the password for the next level. 
+
+ ******* Password collected: gKXDTAXnIz3OBxiPjRZ2uqutUlPZrBsw ********
+
+------------------- Exact step-by-step explanation:
+1) ** Command used: cat /etc/cron.d/cronjob_bandit23 **
+--- Results: 
+@reboot bandit23 /usr/bin/cronjob_bandit23.sh  &> /dev/null
+* * * * * bandit23 /usr/bin/cronjob_bandit23.sh  &> /dev/null   ## Note: the exact details of the cronjob is stored in /usr/bin/cronjob_bandit23.sh
+
+2) ** Command used: cat /usr/bin/cronjob_bandit23.sh **
+--- Results: 
+#!/bin/bash
+
+myname=$(whoami)    ## Note: whoami is a command that states the current working user and stores it into the myname variable. In this case, it is bandit22.
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)    ## Note: The command that is enclosed in parentheses is a command that converts the "echo I am user $myname" into an md5 hash, which can be used as a digital fingerprint for the file. We can replace the $myname with bandit22. Then, the cut -d command cuts out certain portions of the response, with the -d flag that specifies the delimiter and separates the fields and the -f flag that specifies the field that we want to get.
+                                                                 ## Note: The output of this command will be used to find the password in the /tmp/ directory
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"    ## The value of mytarget is the name of the md5 hash value for the file in the /tmp/ directory
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
+
+3) ** Command used: echo I am user $myname | md5sum | cut -d ' ' -f 1 **      ## Note: I replaced $myname with bandit23 as it is the user that we want to access
+Result:
+8ca319486bfbbc3663ea0fbe81326349          ## Note: This output will be used as a filename in the /tmp/directory that has the password for the bandit23 user. 
+
+4) ** Command used: cat /tmp/8ca319486bfbbc3663ea0fbe81326349 **
+Result:
+* NOTE: This should be the password for the next level.
