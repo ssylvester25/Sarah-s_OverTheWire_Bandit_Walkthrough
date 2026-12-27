@@ -1,0 +1,40 @@
+OverTheWire Bandit Level 12-13 Link: https://overthewire.org/wargames/bandit/bandit13.html
+
+Command needed to connect to the server: ssh bandit12@bandit.labs.overthewire.org -p 2220
+Issue at hand:  password for the next level is stored in the file data.txt, which is a hexdump of a file that has been repeatedly compressed. 
+As we are dealing with compressed files, will heavily utilize the "file" command to check the type of file it is. However, as we are 
+handling multiple compressed files, we will need to track which commands we are using to de-compress the files properly. 
+
+Before we can do any de-compressing to the file, we need to create a directory under the /tmp to designate a place in which we can work. For this level, I used the site's instruction to use the command "mktemp -d" to create a temporary directory. Then, I used cp to copy the data file into the temporary directory.
+Command used: mktemp -d
+Command used: cp data.txt /tmp/tmp.xxxxxx
+
+Afterwards, we can begin decompressing the hexdump of the data.txt file. 
+To start, the "xxd" command will be useful here to handle the hexdump file. This command is used to create hex dump files as well as converting the files back to its original states. Also, we should use the -r flag to specify that we want to convert the file into its original binary instead. 
+** Command used: xxd -r data.txt > data **
+When we use the command, file data, we can see that the new file is a gzip file. As a result, to easily unzip this file, we should first rename the file. 
+** Command used: mv data data.gz **
+Then, to unzip the gzip file, we can use the "gunzip" command.
+** Command used: gunzip data.gz **
+After using the command, we can use the "file data" to see that the file type has changed to a bzip2 file. Thus, we must change the command that we will use to decompress the file. 
+As a result, we must use the "bzip2" command with the -d flag to decompress the file. This will then return another gzip file. Again, we will need to use the "mv" command to change the name of the file. 
+** Command used: mv data.out data.gz **
+** Command used (similar to previous command): gunzip data.gz **
+After executing this command, the data file has become a POSIX tar file. 
+Now, we should change the name of the data file to clearly state that it is a .tar file.
+** Command used: mv data data.tar **
+Thus, we should use the "tar" command with the -xf flag to extract the files from the compressed file. 
+** Command used: tar -xf data.tar **
+Then, the data5.bin file has been produced. Again, it is a .tar file. Thus, we will use the "tar -xf" command once more.
+** Command used: tar -xf data5.bin **
+This creates the data6.bin file, which is a bzip2 file. 
+** Command used: bzip2 -d data6.bin ** (NOTE: This command will automatically change the data6.bin name to data6.bin.out) 
+The data6.bin.out file is a TAR file once again. 
+** Command used: mv data6.bin.out data6.tar **
+** Command used: tar -xf data6.tar ** (produced data8.bin, a gzip file)
+** Command used: mv data8.bin data8.gz **
+** Command used: gunzip data8.gz ** (produced data8 file, an ASCII Text file)
+** Command used: cat data8 ** (I had used this command to test whether the file can be read and is not in a hexdump. Then, we can read the password.)
+
+After the series of repeated commands and changes in file names, the "file" command is an imperative command to understand in order to complete this level properly.
+Furthermore, to receive more information for each command, the "[command] --help" and "man [command]" are particularly helpful, especially with adding the flags. 
