@@ -1,0 +1,10 @@
+OverTheWire Bandit Level 29-30 Link: https://overthewire.org/wargames/bandit/bandit30.html
+
+Issue at hand: There is a git repository at ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo via the port 2220. The password for the user bandit29-git is the same as for the user bandit29.
+The command that we will use will be very similar to the previous levels. 
+
+** Command used: git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo ** # Cloning the git repository via port 2220.
+** Command used: mv repo repo_old29 ** # Changing the name of the repository for organizational purposes. However, we will need to use new commands to find the password from this repo!
+** Command used: git branch -a  ** # See all of the branches for this repository.
+** Command used: git checkout dev ** # Change to the dev branch and used the "ls" command to see the files in the branch. 
+** Command used: cat README.md ** # We can read and save the password for Bandit30!
