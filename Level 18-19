@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 18-19 Link: https://overthewire.org/wargames/bandit/bandit19.html
+
+Command used to TRY and access the server: ssh bandit18@bandit.labs.overthewire.org -p 2220
+Issue at hand: the password for the next level is stored in a file readme in the home directory. Unfortunately, someone has modified .bashrc to log you out when you log in with SSH.
+In other words, the .bashrc file causes us to get kicked out immediately after logging in. 
+
+However, the ssh command also allows us to execute commands immediately after logging in! The command is particularly similar to the usual command that we execute to connect to the server, but all we need to do is encase the command in quotes.
+** Command used: ssh bandit18@bandit.labs.overthewire.org -p 2220 "find readme" **
+With this command, we can quickly find the address to the file. We can see that the readme file is located in a very direct location. 
+** Command used: ssh bandit18@bandit.labs.overthewire.org -p 2220 "cat readme" **
+
+This will now give us the password for the next level.
