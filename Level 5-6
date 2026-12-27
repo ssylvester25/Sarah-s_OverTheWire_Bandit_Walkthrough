@@ -1,0 +1,28 @@
+OverTheWire Bandit Level 5-6 Link: https://overthewire.org/wargames/bandit/bandit6.html
+
+Issue at hand: The issue is that when we go into the "inhere" directory, we can find a series of different sub-directories using the "ls" command. 
+Although the "ls -la" command could help with quickly getting all of the metadata and permission information for each individual file, this might be 
+time-consuming. The information that we need is that the file is human-readable, 1033 bytes in size, and it is not-executable. 
+
+---------------------------------
+Option 1: We could always manually go through each file within the sub-directories. This could be done by "ls -la inhere/maybehere00" and altering the number 
+based on the directory number. With this command, we can quickly see which files are executable and non-executable. Once we find the non-executable 
+files, we cat use the cat command to see the file's contents. However, it is useful to consider that the file is also "1033 bytes in size." When
+using the "ls -la" command, the order goes: permissions, number of links, the users (owner and group), the file sizes, timestamps, and the names of the files. 
+For this exercise, knowing the file sizes will help us save a lot of time, yet knowing another option could help us save even more time. 
+** Command used: ls -la inhere/maybehere00 ** # Shows the details for each of the files within the directory, especially permissions and file sizes
+* It's good to look for the files that does not have an "x" in its permissions as it would indicate that the file(s) is not executable. 
+
+
+---------------------------------
+Option 2: There is a shortcut command that can help us save a ton of time with finding the file that contains all of these necessary characteristics. 
+First, I used the "cd" command to go into the "inhere" directory to make the process a bit faster. 
+** Command used: find . -size 1033c ! -executable **
+(NOTE: If you did not want to navigate to the "inhere" directory, you could also use the command find inhere -size 1033c ! -executable) 
+Using the find command, we are able to find the file that contains certain values or qualities that we are hoping to find. Then, we specify the 
+location that we could search. At the moment, it is "." to indicate that we are searching the current directory. Afterwards, we are going to set-up a -size flag to 
+indicate that we are giving file size specifications for the command to search for. In this case, the file size that we are searching for is 1033c (bytes)
+The last portion is specifying the executable status of the file. We know that the file is NOT executable, so we can use the NOT operator notation (!). 
+Then we use the flag "-executable" to signify that the file that we want is NOT executable. After running this command, we can see that the
+only file that was returned was ./maybehere07/.file2
+** Command used: 'cat "maybehere07/.file2"' ** # returns the password. 
