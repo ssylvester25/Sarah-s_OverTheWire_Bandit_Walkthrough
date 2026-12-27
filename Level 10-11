@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 10-11 Link: https://overthewire.org/wargames/bandit/bandit11.html
+
+Command needed to connect to the server: ssh bandit10@bandit.labs.overthewire.org -p 2220
+Issue at hand: password for the next level is stored in the file data.txt, which contains base64 encoded data. 
+Considering this issue, we will need to work on de-coding the encoded data. 
+
+For this level, we will need to utilize the "base64" command, which will definitely help with de-coding this data. 
+If we use the "cat" command immediately on the data.txt file, we can see a series of Base64 encoded numbers and symbols. As a result, 
+with the -d flag with the "base64" command, we can quickly de-code the data. 
+** Command used: base64 -d data.txt **
+
+After executing this command, the result has de-coded the data and made the password clear. 
