@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 27-28 Link: https://overthewire.org/wargames/bandit/bandit28.html
+
+Command used to access the server: ssh bandit27@bandit.labs.overthewire.org -p 2220
+
+Issue at hand: There is a git repository at ssh://bandit27-git@bandit.labs.overthewire.org/home/bandit27-git/repo via the port 2220. The password for the user bandit27-git is the same as for the user bandit27.
+
+** Command used (ON LOCAL MACHINE): git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo ** # Cloning the Git Repository on port 2220. This will need the password from the current level to access it. This is saved on the local machine as "repo"
+
+** Command used (ON LOCAL MACHINE): ls repo ** # Used to see what files are in the repository. We can see that there is one file: the README file.
+** Command used (ON LOCAL MACHINE): cat repo/README ** # We can read the README file from the repository. 
+
+We can find the password in the README file. 
