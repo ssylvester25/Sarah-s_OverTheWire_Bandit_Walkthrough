@@ -1,0 +1,12 @@
+OverTheWire Bandit Level 28-29 Link: https://overthewire.org/wargames/bandit/bandit29.html
+
+Issue at hand: There is a git repository at ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo via the port 2220. The password for the user bandit28-git is the same as for the user bandit28.
+This will look very similar to the previous level's commands.
+
+** Command used: git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo ** # Cloning the git repository, and this will need the password from the current level. 
+** Command used: mv repo repo_old28 ** # Changing the repository name for organizational purposes. 
+** Command used: cd repo_old28 ** # Navigate to the repository for this level
+** Command used: git log ** # To get all of the commit history within the directory
+** Command used: git checkout 388bcd3bd1bd2a6d07570282372dcc4653fe9649 ** # It will let us see what the file looked like in the commit. There are unique identifiers for each of the commits. We can take a look through each of the commits to see if we can find the password in the README.md file. Spoiler: this commit did not show the password. 
+** Command used: git checkout df10da19c2625f7c59e071e16030bd587d8c409d ** # Trying again to look through the commit's file. 
+** Command used: cat README.md ** # This will show the password that was in the README.md file that we could read and save for Bandit 29
