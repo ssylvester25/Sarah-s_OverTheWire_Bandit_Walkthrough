@@ -1,0 +1,8 @@
+OverTheWire Bandit Level 26-27 Link: https://overthewire.org/wargames/bandit/bandit27.html
+
+Instructions: Good job getting a shell! Now hurry and grab the password for bandit27!
+** Command used: ls ** # This command will let us see the files in the current directory. After executing the command, we can see the setuid file: bandit27-do
+
+Similar to one of the previous levels, we can use the file to execute commands as the user. 
+** Command used: ./bandit27-do cat /etc/bandit_pass/bandit27 ** # As the bandit27 user, we can access and read the password file for the bandit27 user. 
+After executing this file, we should be able to read and save the password for the next level. 
