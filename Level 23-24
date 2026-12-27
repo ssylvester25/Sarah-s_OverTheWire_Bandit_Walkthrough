@@ -1,0 +1,40 @@
+OverTheWire Bandit Level 23-24 Link: https://overthewire.org/wargames/bandit/bandit24.html
+
+Command needed to access the server: ssh bandit23@bandit.labs.overthewire.org
+
+Issue at hand: A program is running automatically at regular intervals from cron, the time-based job scheduler. Look in /etc/cron.d/ for the configuration and see what command is being executed.
+Similar to the previous level, we will be using the "cat command" to read the cronjob files and other relevant files. However, we will use more than just that command as well. 
+
+First, we need to read the cronjob file for the Bandit 24 user. 
+** Command used: cat etc/cron.d/cronjob_bandit24 **
+Then, we can see the location of the shell file that contains details about the cronjob. 
+
+** Command used: cat /usr/bin/cronjob_bandit24.sh **
+When reading this file, we can see that this job deletes the files in /var/spool/$myname/foo. Thus, it would be a good idea to make a temporary directory to hold the information, so we could easily access it. As a result, we will use the "mktemp" command to create a temporary directory. 
+
+** Command used: mktemp -d **
+This creates a temporary directory with a randomly generated temporary name. 
+
+** Command used: cd /tmp/tmp.JIm5vLuWkF **
+** Command used: nano bandit24_pass.sh **
+This will open the shell file for us to edit. 
+
+In this shell file, we want to open the bandit_pass/bandit24 file with the password and store it into the temporary directory, creating a new password file. 
+--- What was written in the bandit24_pass.sh file:
+#!/bin/bash
+cat /etc/bandit_pass/bandit24 > /tmp/tmp.JIm5vLuWkF/password
+
+However, we need to ensure that the permissions are set properly in order for the other files to be able to write to the temporary directory. 
+** Command used: chmod +rx bandit24_pass.sh **
+Now, we're adding the read and executable permissions for the shell file that we've made. 
+
+** Command used: chmod 777 /tmp/tmp.JIm5vLuWkF **
+Then, we are setting read, write, and execute permissions for all users in this directory. 
+
+Now, we need to copy this file with the "cp" command and put the copy of the file into the /var/spool/$myname/foo directory. Remember to change $myname to bandit24. Also, as we had seen in the cronjob file, all files are executed in this directory. Thus, once the file is stored in the directory, it will execute and then create the password file. 
+** Command used: cp bandit24_pass.sh /var/spool/bandit24/foo/bandit24_pass.sh **
+
+Wait about a minute before executing the "ls" command to see if the password file has appeared. 
+Once it appears, we can executed the "cat" command to see the password. 
+
+** Command used: cat password **
