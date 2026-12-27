@@ -1,0 +1,18 @@
+OverTheWire Bandit Level 16-17 Link: https://overthewire.org/wargames/bandit/bandit16.html
+
+Command needed to access the server: ssh bandit16@bandit.labs.overthewire.org -p 2220
+
+Issue at hand: The credentials for the next level can be retrieved by submitting the password of the current level to a port on localhost in the range 31000 to 32000. First find out which of these ports have a server listening on them. Then find out which of those speak SSL/TLS and which don’t. There is only 1 server that will give the next credentials, the others will simply send back to you whatever you send to it.
+For this level, we will need to use the "nmap" command to scan the ports and see which ports have a server listening and which speak SSL/TLS (This is another indicator that we'll be using openssl s_client again!)
+** Command used: nmap -p31000-32000 -sV -T4 localhost **
+First, we need to specify the port range with a flag that nmap will scan. Then, we use the -sV flag to search for the version of the services that are running on the ports. Then, -T4 is a flag that asks to check the ports very fast. At the end, we specify that we are scanning from the localhost. 
+After executing this command, we can see several ports that are open and the types of services that are running on those ports. From observing these ports, we see that all of the open ports are connected to echo, indicating that it will simply return back what we send. Thus, it will just repeat and not give us new credentials. 
+However, there is one port that is not using the echo service: 31790/tcp open  ssl/unknown
+Then, we will need to focus on port 31790.
+Similar to the previous level, we will need to use echo to use the password to pipe it into the "openssl s_client" command.
+Command used: echo [CURRENT PASSWORD] | openssl s_client -quiet -connect localhost:31790
+After executing this command, we will find an OPEN SSH key, which we will need to use. We can copy the entire SSH key (including the -----BEGIN OPENSSH PRIVATE KEY----- and -----END OPENSSH PRIVATE KEY-----) and create a new file on our local directory. (Command used: nano bandit17.key)
+Then, similar to a previous level, we will use this key to access Level 17.
+Command used: ssh bandit17@bandit.labs.overthewire.org -p 2220 -i bandit17.key
+
+This should then allow you to access the level. After executing "cat /etc/bandit_pass/bandit17", your password will appear. 
